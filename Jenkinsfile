@@ -8,6 +8,7 @@ pipeline {
 	parameters {
 		string(name: 'USERNAME', defaultValue: 'test-user', description: 'These is the name of the user')	
 		choice(name: 'ENV', choices: ['dev', 'stg', 'prd'], description: 'These are the environment')
+		booleanParams(name: 'RUN-TEST', defaultValue: '', description: 'Specify if you want to run test or not')
 	}
 
 	stages {
@@ -20,6 +21,7 @@ pipeline {
 		stage('accessing parameter') {
 			steps {
 				echo "you username is ${params.USERNAME} and the environment is ${params.ENV}"
+				echo "${params.RUN-TEST} run test"
 			}
 		}
 
