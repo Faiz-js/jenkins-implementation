@@ -3,6 +3,7 @@ pipeline {
 
 	environment {
 		MESSAGE='I am loving Jenkins'
+		TEST_CRED=credentials('test_credentials')
 	}
 
 	parameters {
@@ -28,6 +29,12 @@ pipeline {
 		stage('greetings') {
 			steps {
 				sh 'echo "hello everyone, $MESSAGE"'
+			}
+		}
+
+		stage('credentials stage') {
+			steps {
+				echo "username is ${env.TEST_CRED_USR} and password is ${env.TEST_CRED_PSW}"
 			}
 		}
 	}
