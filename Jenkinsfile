@@ -1,6 +1,10 @@
 pipeline {
 	agent any;
 
+	environment {
+		MESSAGE='I am loving Jenkins'
+	}
+
 	stages {
 		stage('first') {
 			steps {
@@ -14,12 +18,9 @@ pipeline {
 			}
 		}
 
-		stage('third') {
+		stage('greetings') {
 			steps {
-				sh '''
-					echo third
-					echo fourth
-				'''
+				sh 'hello everyone, $MESSAGE'
 			}
 		}
 	}
