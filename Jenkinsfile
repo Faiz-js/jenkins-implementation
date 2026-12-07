@@ -13,5 +13,14 @@ pipeline {
 				sh 'echo second'
 			}
 		}
+
+		stage('third') {
+			steps {
+				sh '''
+					echo third
+					echo fourth
+				'''
+			}
+		}
 	}
 }
