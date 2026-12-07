@@ -5,6 +5,10 @@ pipeline {
 		MESSAGE='I am loving Jenkins'
 	}
 
+	parameters {
+		string(name: 'USERNAME', defaultValue: 'test-user', description: 'These is the name of the user')	
+	}
+
 	stages {
 		stage('first') {
 			steps {
@@ -12,9 +16,9 @@ pipeline {
 			}
 		}
 
-		stage('second') {
+		stage('accessing parameter') {
 			steps {
-				sh 'echo second'
+				echo "you username is ${params.USERNAME}"
 			}
 		}
 
