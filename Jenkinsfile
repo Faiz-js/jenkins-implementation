@@ -7,6 +7,7 @@ pipeline {
 
 	parameters {
 		string(name: 'USERNAME', defaultValue: 'test-user', description: 'These is the name of the user')	
+		choice(name: 'ENV', choices: ['dev', 'stg', 'prd'], description: 'These are the environment')
 	}
 
 	stages {
@@ -18,7 +19,7 @@ pipeline {
 
 		stage('accessing parameter') {
 			steps {
-				echo "you username is ${params.USERNAME}"
+				echo "you username is ${params.USERNAME} and the environment is ${params.ENV}"
 			}
 		}
 
